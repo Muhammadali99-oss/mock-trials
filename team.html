@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ibrat Mock Trials</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background-image: url('images/background.jpg');
+        background-size: cover;
+        background-attachment: fixed;
+        background-position: center;
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .fade-in-up {
+        animation: fadeInUp 1.5s ease-out forwards;
+      }
+
+      .invisible-until-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      }
+
+      .visible {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+    </style>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        document.querySelectorAll(".invisible-until-scroll").forEach((el) => {
+          observer.observe(el);
+        });
+      });
+    </script>
+  </head>
+  <body class="text-gray-800 font-sans">
+    <!-- Overlay to darken background for readability -->
+    <div class="bg-[#003366]/60 min-h-screen">
+      <!-- Navbar -->
+     <nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-5 bg-white/80 backdrop-blur-md shadow-md border-b border-gray-200">
+  <div class="flex items-center space-x-2">
+    <img src="images/Blue-logo.png" alt="Ibrat Mock Trials Logo" class="h-14 w-auto" />
+
+  </div>
+  <ul class="flex space-x-6 text-lg text-[#003366] font-medium">
+  <li><a href="index.html" class="hover:underline">Home</a></li>
+  <li><a href="ibrat-mock-trials.html" class="hover:underline">What is Mock Trials?</a></li>
+  <li><a href="team.html" class="hover:underline">Our Team</a></li>
+</ul>
+</nav>
+
+<!-- Active Link CSS -->
+<style>
+  .active-link {
+    border-bottom: 2px solid #003366;
+    padding-bottom: 2px;
+  }
+  .active-link:hover {
+    text-decoration: none !important;
+  }
+</style>
+
+<!-- JavaScript to highlight active page -->
+<script>
+  function setActiveLink() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll("nav ul li a");
+    navLinks.forEach(link => {
+      link.classList.remove("active-link");
+      const linkHref = link.getAttribute("href");
+      if (linkHref === currentPage || (currentPage === '' && linkHref === 'index.html')) {
+        link.classList.add("active-link");
+      }
+    });
+  }
+
+  // Run on page load
+  window.addEventListener("DOMContentLoaded", setActiveLink);
+</script>
+<!-- Quote Section -->
+<section 
+  class="relative bg-cover bg-center bg-no-repeat h-[90vh]" 
+  style="background-image: url('images/contract-back.jpg');"
+>
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+
+  <!-- Quote content: bottom-right-ish -->
+  <div class="absolute bottom-24 right-16 text-right text-white max-w-xl animate-fadeInUp">
+    <p class="text-2xl md:text-3xl lg:text-4xl font-serif italic leading-relaxed mb-4 invisible-until-scroll" style="transition-delay: 0.5s;">
+    "The law is reason, free from passion."
+    <p class="text-lg md:text-xl font-bold font-serif invisible-until-scroll" style="transition-delay: 0.8s;">— Aristotle.</p>
+  </div>
+</section>
+
+      <!-- Team Section -->
+   <section id="team" class="bg-[#003366]/95 py-20 px-6 md:px-20 text-center">
+  <h2 class="text-3xl font-bold text-white mb-12 invisible-until-scroll">Meet the Team</h2>
+
+  <div class="grid md:grid-cols-3 gap-12">
+    <!-- Team Member 1 -->
+    <div class="flex flex-col items-center">
+      <img src="images/oybek.jpg" alt="Oybek" class="w-64 h-80 object-cover rounded-2xl shadow-lg invisible-until-scroll" style="transition-delay: 0.1s;">
+      <p class="mt-6 text-xl font-bold text-white invisible-until-scroll" style="transition-delay: 0.3s;">Abdullaev Oybek</p>
+      <p class="text-md font-semibold text-gray-300 mt-1 invisible-until-scroll" style="transition-delay: 0.4s;">Co-Founder</p>
+    </div>
+
+    <!-- Team Member 2 -->
+    <div class="flex flex-col items-center">
+      <img src="images/asad.jpg" alt="Asadbek" class="w-64 h-80 object-cover rounded-2xl shadow-lg invisible-until-scroll" style="transition-delay: 0.1s;">
+      <p class="mt-6 text-xl font-bold text-white invisible-until-scroll" style="transition-delay: 0.3s;">Asadbek Oltinov </p>
+      <p class="text-md font-semibold text-gray-300 mt-1 invisible-until-scroll" style="transition-delay: 0.4s;">Co-founder</p>
+    </div>
+
+    <!-- Team Member 3 -->
+    <div class="flex flex-col items-center">
+      <img src="images/khabi.jpg" alt="Khabi" class="w-64 h-80 object-cover rounded-2xl shadow-lg invisible-until-scroll" style="transition-delay: 0.1s;">
+      <p class="mt-6 text-xl font-bold text-white invisible-until-scroll" style="transition-delay: 0.3s;">Khabi Abdullakhonov</p>
+      <p class="text-md font-semibold text-gray-300 mt-1 invisible-until-scroll" style="transition-delay: 0.4s;">Co-Founder</p>
+    </div>
+  </div>
+</section>
+
+<section class="relative bg-[url('images/law-bg.jpg')] bg-cover bg-center bg-no-repeat bg-black/70 bg-blend-overlay py-24 px-6 md:px-20 text-white text-center">
+  
+  
+  <h2 class="text-4xl font-bold mb-16 invisible-until-scroll" >What Our Students Say</h2>
+
+  <div class="grid md:grid-cols-3 gap-12 max-w-7xl mx-auto">
+    <!-- Student 1 -->
+    <div>
+      <p class="text-lg italic mb-6 invisible-until-scroll" style="transition-delay: 0.1s;" >"Taking part in debates helped me become more confident in expressing my opinions. I learned how to structure arguments, listen actively, and respond respectfully. It’s one of the most valuable experiences I’ve had as a student."</p>
+      <img src="images/asad.jpg" alt="Olimov Bekhruz" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover invisible-until-scroll" style="transition-delay: 0.3s;">
+      <p class="font-semibold text-lg invisible-until-scroll" style="transition-delay: 0.4s;">Oltinov Asadbek</p>
+    </div>
+
+    <!-- Student 2 -->
+    <div>
+      <p class="text-lg italic mb-6 invisible-until-scroll" style="transition-delay: 0.1s;">"The debate sessions challenged me to think critically and research deeply. It wasn't just about winning an argument — it was about understanding perspectives and building strong, respectful conversations."</p>
+      <img src="images/khabi.jpg" alt="Rufina" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover invisible-until-scroll" style="transition-delay: 0.3s;">
+      <p class="font-semibold text-lg invisible-until-scroll" style="transition-delay: 0.4s;">Abdullakhonov Khabi</p>
+    </div>
+
+    <!-- Student 3 -->
+    <div>
+      <p class="text-lg italic mb-6 invisible-until-scroll" style="transition-delay: 0.1s;">"Before joining the debates, I used to avoid public speaking. Now, I look forward to it. These discussions gave me clarity, confidence, and a community of thoughtful peers who pushed me to grow."</p>
+      <img src="images/oybek.jpg" alt="Rustam" class="w-20 h-20 rounded-full mx-auto mb-2 object-cover invisible-until-scroll" style="transition-delay: 0.3s;">
+      <p class="font-semibold text-lg invisible-until-scroll" style="transition-delay: 0.4s;">Abdullaev Oybek</p>
+    </div>
+  </div>
+</section>
+
+      <!-- Partners Section -->
+    <section class="bg-[#F2F2F2] py-20 px-6 md:px-28 text-[#003366] text-center">
+  <h2 class="text-3xl font-bold mb-12 invisible-until-scroll">Our Partners</h2>
+
+  <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto justify-center invisible-until-scroll">
+    
+    <!-- Partner 1 -->
+    <div class="relative rounded-2xl overflow-hidden shadow-lg group h-[420px] max-w-sm mx-auto bg-black">
+      <img src="images/partner-1.jpg" alt="Ibrat Farzandlari" class="w-full h-full object-cover transition duration-500 group-hover:scale-105 opacity-80">
+      <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-6">
+        <p class="text-white text-xl font-semibold mb-4 text-left">Ibrat Farzandlari</p>
+        <a href="https://ibratfarzandlari.uz/" target="_blank"
+           class="border border-white text-white px-6 py-2 rounded-full text-sm hover:bg-white hover:text-black transition">
+          See more
+        </a>
+      </div>
+    </div>
+
+    <!-- Partner 2 -->
+    <div class="relative rounded-2xl overflow-hidden shadow-lg group h-[420px] max-w-sm mx-auto bg-black">
+      <img src="images/partner-2.jpg" alt="Youth Affairs Agency" class="w-full h-full object-cover transition duration-500 group-hover:scale-105 opacity-80">
+      <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-6">
+        <p class="text-white text-xl font-semibold mb-4 text-left">Youth Affairs Agency</p>
+        <a href="https://gov.uz/en/yoshlar" target="_blank"
+           class="border border-white text-white px-6 py-2 rounded-full text-sm hover:bg-white hover:text-black transition">
+          See more
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+    <!-- Contact Section -->
+<section id="contact" class="relative bg-[url('images/law-bg.jpg')]  bg-cover bg-center bg-no-repeat bg-black/70 bg-blend-overlay py-24 px-6 md:px-20 text-white text-center">
+  <h2 class="text-4xl font-bold text-center mb-12 invisible-until-scroll">Get in touch</h2>
+  <div class="max-w-xl mx-auto bg-white/10 backdrop-blur-sm p-8 rounded-lg shadow-lg">
+    <form class="space-y-4 invisible-until-scroll" style="transition-delay: 0.1s;">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium">Name*</label>
+          <input type="text" placeholder="Your name" class="w-full px-4 py-2 rounded-md text-black" required />
+        </div>
+        <div>
+          <label class="block text-sm font-medium">Last name*</label>
+          <input type="text" placeholder="Your last name" class="w-full px-4 py-2 rounded-md text-black" required />
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Email*</label>
+        <input type="email" placeholder="Your email address" class="w-full px-4 py-2 rounded-md text-black" required />
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Message*</label>
+        <textarea rows="4" placeholder="Enter your message" class="w-full px-4 py-2 rounded-md text-black" required></textarea>
+      </div>
+      <div class="text-right">
+        <button type="submit" class="bg-[#8B0000] text-white font-semibold px-6 py-2 rounded-md hover:bg-[#a60000]">Submit</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[#003366] text-white px-6 md:px-20 py-12">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 items-start text-left invisible-until-scroll">
+    
+    <!-- Community Section -->
+     <!-- Left Column: Community + Copyright -->
+    <div class="flex flex-col justify-between h-full">
+      <div>
+        <h3 class="text-lg font-semibold mb-2">Community</h3>
+        <p class="text-sm text-gray-200">Ibrat Mock Trials is building a community of students passionate about law, leadership, and justice. Together, we learn, practice, and inspire each other</p>
+      </div>
+      <p class="text-xs text-gray-400 mt-6">© 2025 Ibrat Mock Trials. All rights reserved.</p>
+    </div>
+
+    <!-- Connect Section -->
+    <div>
+      <h3 class="text-lg font-semibold mb-2">Connect</h3>
+      <p class="text-sm">+998 (94) 266-00-07</p>
+      <p class="text-sm mb-4">mocktrials.site</p>
+      <div class="flex space-x-4">
+        <a href="https://www.instagram.com/ibratmocktrial?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" aria-label="Instagram">
+          <img src="images/instagram.png" alt="Instagram" class="w-6 h-6 hover:opacity-80" />
+        </a>
+        <a href="https://t.me/IbratMockTrials" target="_blank" aria-label="Telegram">
+          <img src="images/telegram.png" alt="Telegram" class="w-6 h-6 hover:opacity-80" />
+        </a>
+        <a href="#" aria-label="LinkedIn (coming soon)">
+          <img src="images/linkedin.png" alt="LinkedIn" class="w-6 h-6 opacity-40" />
+        </a>
+      </div>
+    </div>
+
+    <!-- Collaborate Section -->
+    <div>
+      <h3 class="text-lg font-semibold mb-2">Collaborate</h3>
+      <p class="text-sm mb-2">Want to be part of shaping the next generation of leaders? Enter your email to stay updated on programs and opportunities.</p>
+      <form class="flex flex-col sm:flex-row gap-2">
+        <input type="email" placeholder="Enter your email address here" class="px-4 py-2 rounded-md text-black w-full invisible-until-scroll" required />
+        <button type="submit" class="bg-white text-[#003366] font-semibold px-4 py-2 rounded-md hover:bg-gray-100 invisible-until-scroll" style="transition-delay: 0.05s;">Submit</button>
+      </form>
+    </div>
+  </div>
+
+ 
+</footer>
+  </div>
+  </body>
+</html>
